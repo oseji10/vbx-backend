@@ -37,6 +37,12 @@ return [
 
     'mailers' => [
 
+        // Brevo HTTP API (port 443) — registered in AppServiceProvider.
+        // Needs: composer require symfony/brevo-mailer symfony/http-client
+        'brevo' => [
+            'transport' => 'brevo',
+        ],
+
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),
@@ -115,8 +121,5 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
-    'admin_notification_address' => env('ADMIN_NOTIFICATION_EMAIL', 'info@devedgecbhafoundation.com'),
-'brevo' => [
-    'transport' => 'brevo',
-],
+    'admin_notification_address' => env('ADMIN_NOTIFICATION_EMAIL'),
 ];
