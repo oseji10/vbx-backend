@@ -62,6 +62,15 @@ class User extends Authenticatable implements JWTSubject
         ];
     }
 
+    /**
+     * $user->roleName — the role's name (e.g. "super_admin"), used by the JWT
+     * claims and isSuperAdmin()/partner(). Previously undefined, so it was always null.
+     */
+    public function getRoleNameAttribute(): ?string
+    {
+        return $this->user_role?->roleName;
+    }
+
     public function isSuperAdmin(): bool
     {
         return $this->roleName === 'super_admin';
