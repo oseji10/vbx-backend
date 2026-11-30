@@ -16,7 +16,7 @@ return [
     'organiser' => env('VBX_ORGANISER', "Elohim's Arrow Ministries"),
 
     // Seats available. Registration auto-closes once this number is reached.
-    'capacity' => (int) env('VBX_CAPACITY', 30),
+    'capacity' => (int) env('VBX_CAPACITY', 50),
 
     // Registration closes at the END of Thursday 3 December 2026 (Lagos time).
     'registration_closes_at' => env('VBX_REGISTRATION_CLOSES_AT', '2026-12-03 23:59:59'),
