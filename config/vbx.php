@@ -21,4 +21,7 @@ return [
     // Registration closes at the END of Thursday 3 December 2026 (Lagos time).
     'registration_closes_at' => env('VBX_REGISTRATION_CLOSES_AT', '2026-12-03 23:59:59'),
     'timezone' => env('VBX_TIMEZONE', 'Africa/Lagos'),
+
+    // Public site, used for the "My VBX" link in ticket emails.
+    'frontend_url' => env('VBX_FRONTEND_URL', 'https://thevbx.com.ng'),
 ];

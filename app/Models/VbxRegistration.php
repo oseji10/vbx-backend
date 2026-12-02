@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
 class VbxRegistration extends Model
@@ -44,6 +46,7 @@ class VbxRegistration extends Model
 
     protected $fillable = [
         'reference_number',
+        'access_token',
         'full_name',
         'email',
         'phone_number',
@@ -57,6 +60,41 @@ class VbxRegistration extends Model
         'confirmation_sent_at',
         'checked_in_at',
     ];
+
+    protected $hidden = ['access_token'];
+
+    protected static function booted(): void
+    {
+        static::creating(function (self $registration) {
+            $registration->access_token ??= Str::random(48);
+        });
+    }
+
+    public function goalCard(): HasOne
+    {
+        return $this->hasOne(VbxGoalCard::class, 'vbx_registration_id');
+    }
+
+    /** Link to the attendee's "My VBX" page (ticket, connection cards, goal card). */
+    public function portalUrl(): string
+    {
+        return rtrim((string) config('vbx.frontend_url'), '/').'/me/?t='.$this->access_token;
+    }
+
+    /**
+     * Find a registration from whatever a scanner returns: the bare reference
+     * (VBX27-0001), lowercase, with spaces, or a URL containing it.
+     */
+    public static function findByScannedCode(string $code): ?self
+    {
+        $code = strtoupper(trim($code));
+
+        if (preg_match('/VBX27-\d{1,6}/', $code, $m)) {
+            return self::where('reference_number', $m[0])->first();
+        }
+
+        return null;
+    }
 
     protected $casts = [
         'confirmation_sent_at' => 'datetime',

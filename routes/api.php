@@ -39,6 +39,7 @@ use App\Http\Controllers\Api\AwarenessWalkRegistrationController;
 use App\Http\Controllers\Api\HighOnLifeDashboardController;
 use App\Http\Controllers\Api\VbxRegistrationController;
 use App\Http\Controllers\Api\VbxDashboardController;
+use App\Http\Controllers\Api\VbxAttendeeController;
  
 
 
@@ -66,6 +67,11 @@ Route::prefix('auth')->group(function () {
         // ── VBX 2027 — public registration ──────────────────────────────
         Route::get('/events/vbx-2027/status', [VbxRegistrationController::class, 'status']);
         Route::post('/events/vbx-2027/register', [VbxRegistrationController::class, 'store'])->middleware('throttle:10,1');
+
+        // ── VBX 2027 — attendee "My VBX" page (token in X-Attendee-Token header) ──
+        Route::post('/events/vbx-2027/attendee/access', [VbxAttendeeController::class, 'access'])->middleware('throttle:10,1');
+        Route::get('/events/vbx-2027/attendee/me', [VbxAttendeeController::class, 'me'])->middleware('throttle:60,1');
+        Route::put('/events/vbx-2027/attendee/goal-card', [VbxAttendeeController::class, 'saveGoalCard'])->middleware('throttle:30,1');
     
 
 Route::middleware(['auth:api', 'facility.scope'])->group(function () {
@@ -77,6 +83,7 @@ Route::get('/dashboard/vbx', [VbxDashboardController::class, 'index']);
 Route::get('/events/vbx-2027/registrations', [VbxRegistrationController::class, 'index']);
 Route::post('/events/vbx-2027/registrations/{vbxRegistration}/resend-ticket', [VbxRegistrationController::class, 'resendTicket']);
 Route::post('/events/vbx-2027/registrations/{vbxRegistration}/check-in', [VbxRegistrationController::class, 'toggleCheckIn']);
+Route::post('/events/vbx-2027/check-in/scan', [VbxRegistrationController::class, 'scanCheckIn']);
 Route::delete('/events/vbx-2027/registrations/{vbxRegistration}', [VbxRegistrationController::class, 'destroy']);
 
 Route::get('/events/living-room-conversation/registrations', [LivingRoomRegistrationController::class, 'index']);

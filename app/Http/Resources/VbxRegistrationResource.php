@@ -25,6 +25,7 @@ class VbxRegistrationResource extends JsonResource
             'confirmationSentAt' => $this->confirmation_sent_at?->toIso8601String(),
             'checkedInAt' => $this->checked_in_at?->toIso8601String(),
             'createdAt' => $this->created_at?->toIso8601String(),
+            'goalCard' => $this->whenLoaded('goalCard', fn () => $this->goalCard?->toApiArray()),
         ];
     }
 }

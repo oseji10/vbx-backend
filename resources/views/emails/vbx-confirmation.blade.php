@@ -50,6 +50,21 @@
                 Entry is free, and seats are limited, so if you can no longer attend, kindly let us know so someone else can take your seat.
               </p>
 
+              <table role="presentation" width="100%" style="margin:8px 0 24px;">
+                <tr>
+                  <td align="center" style="background-color:#0A4DA2; border-radius:10px;">
+                    <a href="{{ $registration->portalUrl() }}" style="display:block; padding:14px 20px; color:#ffffff; font-size:15px; font-weight:700; text-decoration:none;">
+                      Open My VBX &rarr;
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:0 0 16px; font-size:13px; line-height:1.6; color:#4a4a4a;">
+                <strong>My VBX</strong> is your personal page: your ticket QR code for check-in, the
+                Connection Exchange cards for meeting people on the day, and your 2027 Goal Card.
+                Keep this email &mdash; the button is your private link.
+              </p>
+
               <p style="margin:0 0 24px; font-size:14px; line-height:1.6; color:#4a4a4a;">
                 Enquiries: <strong>{{ $event['enquiries_phone'] }}</strong>
               </p>
