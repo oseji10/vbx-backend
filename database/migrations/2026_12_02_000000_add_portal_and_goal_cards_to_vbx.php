@@ -10,14 +10,23 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Private key for each attendee's "My VBX" page (ticket, connection cards, goal card).
-        Schema::table('vbx_registrations', function (Blueprint $table) {
-            $table->string('access_token', 64)->nullable()->unique()->after('reference_number');
-        });
+        // Safe to re-run: MySQL can't roll back schema changes, so a half-finished
+        // earlier run may already have added the column.
 
-        DB::table('vbx_registrations')->whereNull('access_token')->orderBy('id')->each(function ($row) {
+        // Private key for each attendee's "My VBX" page (ticket, connection cards, goal card).
+        if (! Schema::hasColumn('vbx_registrations', 'access_token')) {
+            Schema::table('vbx_registrations', function (Blueprint $table) {
+                $table->string('access_token', 64)->nullable()->unique()->after('reference_number');
+            });
+        }
+
+        DB::table('vbx_registrations')->whereNull('access_token')->eachById(function ($row) {
             DB::table('vbx_registrations')->where('id', $row->id)->update(['access_token' => Str::random(48)]);
         });
+
+        if (Schema::hasTable('vbx_goal_cards')) {
+            return;
+        }
 
         Schema::create('vbx_goal_cards', function (Blueprint $table) {
             $table->id();
