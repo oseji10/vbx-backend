@@ -57,6 +57,8 @@ class VbxRegistration extends Model
         'hear_about',
         'expectations',
         'photo_consent',
+        'source',
+        'registered_by',
         'confirmation_sent_at',
         'checked_in_at',
     ];

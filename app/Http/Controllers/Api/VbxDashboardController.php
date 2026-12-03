@@ -18,6 +18,7 @@ class VbxDashboardController extends Controller
                 'capacity' => VbxRegistration::capacity(),
                 'seatsLeft' => VbxRegistration::seatsLeft(),
                 'checkedIn' => VbxRegistration::whereNotNull('checked_in_at')->count(),
+                'walkIns' => VbxRegistration::where('source', 'walk_in')->count(),
                 'registrationOpen' => VbxRegistration::seatsLeft() > 0 && ! VbxRegistration::deadlinePassed(),
                 'closesAt' => config('vbx.registration_closes_at'),
                 'genderBreakdown' => $this->breakdown('gender', VbxRegistration::GENDERS),

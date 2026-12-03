@@ -10,9 +10,11 @@ return [
     'tagline' => 'See it. Create it. Together.',
 
     'date_label' => env('VBX_DATE_LABEL', 'Saturday, 5th December 2026'),
-    'time_label' => env('VBX_TIME_LABEL', '10:00 a.m. – 2:00 p.m.'),
-    'venue' => env('VBX_VENUE', 'Abuja (exact venue will be shared with registered attendees)'),
+    'time_label' => env('VBX_TIME_LABEL', '9:00 a.m. – 1:00 p.m.'),
+    'venue' => env('VBX_VENUE', 'Pioneers Park, Gwarinpa, Abuja'),
     'enquiries_phone' => env('VBX_ENQUIRIES_PHONE', '0806 048 5575'),
+    'enquiries_name' => env('VBX_ENQUIRIES_NAME', 'Adeleke Testimony'),
+    'enquiries_email' => env('VBX_ENQUIRIES_EMAIL', 'visionboardxperience@gmail.com'),
     'organiser' => env('VBX_ORGANISER', "Elohim's Arrow Ministries"),
 
     // Seats available. Registration auto-closes once this number is reached.

@@ -84,6 +84,7 @@ Route::get('/events/vbx-2027/registrations', [VbxRegistrationController::class, 
 Route::post('/events/vbx-2027/registrations/{vbxRegistration}/resend-ticket', [VbxRegistrationController::class, 'resendTicket']);
 Route::post('/events/vbx-2027/registrations/{vbxRegistration}/check-in', [VbxRegistrationController::class, 'toggleCheckIn']);
 Route::post('/events/vbx-2027/check-in/scan', [VbxRegistrationController::class, 'scanCheckIn']);
+Route::post('/events/vbx-2027/walk-ins', [VbxRegistrationController::class, 'storeWalkIn']);
 Route::delete('/events/vbx-2027/registrations/{vbxRegistration}', [VbxRegistrationController::class, 'destroy']);
 
 Route::get('/events/living-room-conversation/registrations', [LivingRoomRegistrationController::class, 'index']);

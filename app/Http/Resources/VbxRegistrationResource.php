@@ -22,6 +22,7 @@ class VbxRegistrationResource extends JsonResource
             'hearAbout' => $this->hear_about,
             'expectations' => $this->expectations,
             'photoConsent' => $this->photo_consent,
+            'source' => $this->source ?? 'online',
             'confirmationSentAt' => $this->confirmation_sent_at?->toIso8601String(),
             'checkedInAt' => $this->checked_in_at?->toIso8601String(),
             'createdAt' => $this->created_at?->toIso8601String(),

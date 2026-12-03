@@ -7,7 +7,9 @@ use App\Http\Requests\StoreVbxRegistrationRequest;
 use App\Http\Resources\VbxRegistrationResource;
 use App\Jobs\SendVbxTicket;
 use App\Models\VbxRegistration;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class VbxRegistrationController extends Controller
 {
@@ -69,6 +71,80 @@ class VbxRegistrationController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Registration successful! Your ticket will arrive in your email shortly.',
+            'data' => new VbxRegistrationResource($registration),
+        ], 201);
+    }
+
+    /**
+     * ADMIN — register someone at the venue on the day.
+     * Same questions as the online form (email optional). Ignores the deadline and the
+     * seat limit, and checks them in straight away by default.
+     */
+    public function storeWalkIn(Request $request)
+    {
+        $data = $request->validate([
+            'fullName' => ['required', 'string', 'max:255'],
+            'phoneNumber' => ['required', 'string', 'min:8', 'max:20'],
+            'email' => ['nullable', 'email', 'max:255'],
+            // Same questions as the online form (email is the only optional one at the venue).
+            'gender' => ['required', Rule::in(VbxRegistration::GENDERS)],
+            'ageRange' => ['required', Rule::in(VbxRegistration::AGE_RANGES)],
+            'occupation' => ['required', Rule::in(VbxRegistration::OCCUPATIONS)],
+            'primaryInterest' => ['required', Rule::in(VbxRegistration::PRIMARY_INTERESTS)],
+            'hearAbout' => ['required', Rule::in(VbxRegistration::HEAR_ABOUT)],
+            'expectations' => ['nullable', 'string', 'max:1000'],
+            'photoConsent' => ['required', Rule::in(VbxRegistration::PHOTO_CONSENT)],
+            'checkInNow' => ['boolean'],
+        ], [
+            'fullName.required' => 'Full name is required.',
+            'phoneNumber.required' => 'Phone number is required.',
+            'phoneNumber.min' => 'Please enter a valid phone number.',
+            'gender.required' => 'Please select a gender.',
+            'ageRange.required' => 'Please select an age range.',
+            'occupation.required' => 'Please select what best describes them.',
+            'primaryInterest.required' => 'Please select the session they are most looking forward to.',
+            'hearAbout.required' => 'Please select how they heard about VBX 2027.',
+            'photoConsent.required' => 'Please record their photo/video consent.',
+        ]);
+
+        $email = filled($data['email'] ?? null) ? strtolower(trim($data['email'])) : null;
+
+        if ($email && ($existing = VbxRegistration::where('email', $email)->first())) {
+            return response()->json([
+                'success' => false,
+                'message' => "{$existing->full_name} is already registered with this email ({$existing->reference_number}). Check them in instead.",
+                'data' => new VbxRegistrationResource($existing),
+            ], 422);
+        }
+
+        $registration = DB::transaction(function () use ($data, $email, $request) {
+            return VbxRegistration::create([
+                'reference_number' => VbxRegistration::generateReferenceNumber(),
+                'full_name' => trim($data['fullName']),
+                'email' => $email,
+                'phone_number' => trim($data['phoneNumber']),
+                'gender' => $data['gender'],
+                'age_range' => $data['ageRange'],
+                'occupation' => $data['occupation'],
+                'primary_interest' => $data['primaryInterest'],
+                'hear_about' => $data['hearAbout'],
+                'expectations' => filled($data['expectations'] ?? null) ? trim($data['expectations']) : null,
+                'photo_consent' => $data['photoConsent'],
+                'source' => 'walk_in',
+                'registered_by' => auth('api')->id(),
+                'checked_in_at' => ($data['checkInNow'] ?? true) ? now() : null,
+            ]);
+        });
+
+        if ($email) {
+            $this->queueTicket($registration);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => $email
+                ? "{$registration->full_name} registered ({$registration->reference_number}). Ticket is being emailed."
+                : "{$registration->full_name} registered ({$registration->reference_number}).",
             'data' => new VbxRegistrationResource($registration),
         ], 201);
     }
