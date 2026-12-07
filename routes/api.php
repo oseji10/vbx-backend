@@ -40,6 +40,7 @@ use App\Http\Controllers\Api\HighOnLifeDashboardController;
 use App\Http\Controllers\Api\VbxRegistrationController;
 use App\Http\Controllers\Api\VbxDashboardController;
 use App\Http\Controllers\Api\VbxAttendeeController;
+use App\Http\Controllers\Api\VbxGoalCardController;
  
 
 
@@ -85,6 +86,7 @@ Route::post('/events/vbx-2027/registrations/{vbxRegistration}/resend-ticket', [V
 Route::post('/events/vbx-2027/registrations/{vbxRegistration}/check-in', [VbxRegistrationController::class, 'toggleCheckIn']);
 Route::post('/events/vbx-2027/check-in/scan', [VbxRegistrationController::class, 'scanCheckIn']);
 Route::post('/events/vbx-2027/walk-ins', [VbxRegistrationController::class, 'storeWalkIn']);
+Route::get('/events/vbx-2027/goal-cards', [VbxGoalCardController::class, 'index']);
 Route::delete('/events/vbx-2027/registrations/{vbxRegistration}', [VbxRegistrationController::class, 'destroy']);
 
 Route::get('/events/living-room-conversation/registrations', [LivingRoomRegistrationController::class, 'index']);
